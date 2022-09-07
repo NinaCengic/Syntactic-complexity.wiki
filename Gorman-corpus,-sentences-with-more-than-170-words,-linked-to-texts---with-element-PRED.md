@@ -1,4 +1,15 @@
-# Gorman corpus, sentences with more than 170 words, linked to texts
+# Gorman corpus, sentences with more than 170 words, linked to texts without element PRED
+
+Based on the script by **Neven Jovanović** - [find-sentences-no-pred.xq](https://github.com/nevenjovanovic/greek-complexity/blob/main/scripts/xq/find-sentences-no-pred.xq)
+- the script originally yields all sentences with 15 or less words without relation PRED 
+
+Modifications by Nina Čengić
+- increased number of words in a sentence to read a sentence in the text context and to verify it in [the Gorman tree diagram representation](https://perseids-publications.github.io/gorman-trees/dem-59-neaira-2019/8)
+- line 12 
+
+**from** for $sentence in db:open($db)//*:sentence[not(*:word[@relation=("PRED","PRED_CO","PRED_AP_CO","PRED_AP","PRED_CO_CO")])] 
+
+**to** for $sentence in db:open($db)//*:sentence[not(*:word[@relation=("PRED")])]
 
 <table><thead><tr><td>Document</td><td>Text</td><td>Treebanks (total: 2)</td></tr></thead><tbody><tr><td><p>Greek-Dependency-Trees-master/xml versions/Dem 59 Neaira tree.xml</p><p>urn:cts:greekLit:tlg0014.tlg059.perseus-grc2</p><p>3</p></td><td>δοκιμασθεὶς δὲ καὶ ὀμόσας τὸν νόμιμον ὅρκον , συμβάντος τῇ πόλει καιροῦ τοιούτου καὶ πολέμου , ἐν ᾧ ἦν ἢ κρατήσασιν ὑμῖν μεγίστοις τῶν Ἑλλήνων εἶναι καὶ ἀναμφισβητήτως τά τε ὑμέτερα αὐτῶν κεκομίσθαι καὶ καταπεπολεμηκέναι Φίλιππον , ἢ ὑστερίσασι τῇ βοηθείᾳ καὶ προεμένοις τοὺς συμμάχους , διʼ ἀπορίαν χρημάτων καταλυθέντος τοῦ στρατοπέδου , τούτους τʼ ἀπολέσαι καὶ τοῖς ἄλλοις Ἕλλησιν ἀπίστους εἶναι δοκεῖν , καὶ κινδυνεύειν περὶ τῶν ὑπολοίπων , περί τε Λήμνου καὶ Ἴμβρου καὶ Σκύρου καὶ Χερρονήσου , καὶ μελλόντων στρατεύεσθαι ὑμῶν πανδημεὶ εἴς τε Εὔβοιαν καὶ Ὄλυνθον , ἔγραψε ψήφισμα ἐν τῇ βουλῇ Ἀπολλόδωρος βουλεύων καὶ ἐξήνεγκε προβούλευμα εἰς τὸν δῆμον , λέγον διαχειροτονῆσαι τὸν δῆμον εἴ -τε δοκεῖ τὰ περιόντα χρήματα τῆς διοικήσεως στρατιωτικὰ εἶναι εἴ -τε θεωρικά , κελευόντων μὲν τῶν νόμων , ὅταν πόλεμος ᾖ , τὰ περιόντα χρήματα τῆς διοικήσεως στρατιωτικὰ εἶναι , κύριον δʼ ἡγούμενος δεῖν τὸν δῆμον εἶναι περὶ τῶν αὑτοῦ ὅ τι ἂν βούληται πρᾶξαι , ὀμωμοκὼς δὲ τὰ βέλτιστα βουλεύσειν τῷ δήμῳ τῷ Ἀθηναίων , ὡς ὑμεῖς πάντες ἐμαρτυρήσατε ἐν ἐκείνῳ τῷ καιρῷ . ἦν δοκεῖ εἶναι</td><td>&lt;sentence xmlns:saxon="http://saxon.sf.net/" id="8" document_id="urn:cts:greekLit:tlg0014.tlg059.perseus-grc2" subdoc="3" span=""&gt;
       &lt;word id="1" form="δοκιμασθεὶς" lemma="δοκιμάζω" postag="v-sappmn-" relation="ADV_CO" head="3"/&gt;
