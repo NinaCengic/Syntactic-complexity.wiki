@@ -1,0 +1,1 @@
+Some data on investigation of syntactic complexity of sentences in ancient Greek treebank created by Vanessa B. Gorman.
